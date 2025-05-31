@@ -20,6 +20,7 @@ class Calculator
       raise "negatives not allowed: #{negative_numbers.join(', ')}"
     end
     
-    numbers_array.sum
+    # Filter out numbers greater than 1000
+    numbers_array.select { |n| n <= 1000 }.sum
   end
 end 
