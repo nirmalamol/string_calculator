@@ -69,5 +69,23 @@ RSpec.describe Calculator do
         )
       end
     end
+
+    context 'when handling numbers greater than 1000' do
+      it 'ignores numbers greater than 1000' do
+        expect(Calculator.Add("2,1001")).to eq(2)
+      end
+
+      it 'includes numbers equal to 1000' do
+        expect(Calculator.Add("2,1000")).to eq(1002)
+      end
+
+      it 'ignores multiple numbers greater than 1000' do
+        expect(Calculator.Add("2,1001,3,1002,4")).to eq(9)
+      end
+
+      it 'works with custom delimiters and numbers greater than 1000' do
+        expect(Calculator.Add("//;\n2;1001;3;1000")).to eq(1005)
+      end
+    end
   end
 end                                                                                                                                                                             
