@@ -5,10 +5,18 @@ class Calculator
     # Check for custom delimiter
     if numbers.start_with?('//')
       # Extract delimiter and numbers
-      delimiter = numbers[2]
+      delimiter_section = numbers[2..].split("\n", 2)[0]
       numbers = numbers.split("\n", 2)[1]
+
+      # Handle multi-character delimiter in square brackets
+      if delimiter_section.start_with?('[') && delimiter_section.end_with?(']')
+        delimiter = Regexp.escape(delimiter_section[1..-2])
+      else
+        delimiter = Regexp.escape(delimiter_section)
+      end
+
       # Replace custom delimiter with comma
-      numbers = numbers.gsub(delimiter, ',')
+      numbers = numbers.gsub(Regexp.new(delimiter), ',')
     end
     
     # Replace newlines with commas and split on commas
