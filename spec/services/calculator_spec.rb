@@ -87,5 +87,19 @@ RSpec.describe Calculator do
         expect(Calculator.Add("//;\n2;1001;3;1000")).to eq(1005)
       end
     end
+
+    context 'when using delimiters of any length' do
+      it 'supports multi-character delimiters in square brackets' do
+        expect(Calculator.Add("//[***]\n1***2***3")).to eq(6)
+      end
+
+      it 'supports longer delimiters' do
+        expect(Calculator.Add("//[#####]\n1#####2#####3")).to eq(6)
+      end
+
+      it 'supports delimiter with special characters' do
+        expect(Calculator.Add("//[@@##]\n1@@##2@@##3")).to eq(6)
+      end
+    end
   end
 end                                                                                                                                                                             
