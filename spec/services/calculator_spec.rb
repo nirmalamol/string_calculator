@@ -46,5 +46,28 @@ RSpec.describe Calculator do
         expect(Calculator.Add("//#\n1#2#3")).to eq(6)
       end
     end
+
+    context 'when handling negative numbers' do
+      it 'throws exception for a single negative number' do
+        expect { Calculator.Add("-1,2") }.to raise_error(
+          RuntimeError,
+          "negatives not allowed: -1"
+        )
+      end
+
+      it 'throws exception with all negative numbers in message' do
+        expect { Calculator.Add("2,-4,-5,6,-1") }.to raise_error(
+          RuntimeError,
+          "negatives not allowed: -4, -5, -1"
+        )
+      end
+
+      it 'throws exception with negative numbers when using custom delimiter' do
+        expect { Calculator.Add("//;\n1;-2;-3;4") }.to raise_error(
+          RuntimeError,
+          "negatives not allowed: -2, -3"
+        )
+      end
+    end
   end
 end                                                                                                                                                                             
