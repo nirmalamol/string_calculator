@@ -28,5 +28,23 @@ RSpec.describe Calculator do
         expect(Calculator.Add("1\n2\n3,4")).to eq(10)
       end
     end
+
+    context 'when using custom delimiters' do
+      it 'supports custom single-character delimiter' do
+        expect(Calculator.Add("//;\n1;2")).to eq(3)
+      end
+
+      it 'supports custom delimiter with multiple numbers' do
+        expect(Calculator.Add("//;\n1;2;3;4")).to eq(10)
+      end
+
+      it 'supports custom delimiter with mixed newlines' do
+        expect(Calculator.Add("//;\n1;2\n3")).to eq(6)
+      end
+
+      it 'supports hash as delimiter' do
+        expect(Calculator.Add("//#\n1#2#3")).to eq(6)
+      end
+    end
   end
 end                                                                                                                                                                             
